@@ -9,19 +9,19 @@
         <version>5.0.0</version>
     </parent>
     <groupId>org.igniterealtime.openfire.plugins</groupId>
-    <artifactId>exampleplugin</artifactId>
+    <artifactId>fcmpush</artifactId>
     <version>5.0.0-SNAPSHOT</version>
-    <name>Openfire Plugin Example</name>
-    <description>An example plugin that adds own tab to Admin Console</description>
+    <name>FCM Push Relay</name>
+    <description>XEP-0357 Push Notifications App Server relay that forwards offline-message wake-ups to Google Firebase Cloud Messaging</description>
     <issueManagement>
         <system>github</system>
-        <url>https://github.com/igniterealtime/openfire-exampleplugin/issues</url>
+        <url>https://github.com/igniterealtime/openfire-fcm-plugin/issues</url>
     </issueManagement>
 
     <scm>
-        <connection>scm:git:https://github.com/igniterealtime/openfire-exampleplugin.git</connection>
-        <developerConnection>scm:git:git@github.com:igniterealtime/openfire-exampleplugin.git</developerConnection>
-        <url>https://github.com/igniterealtime/openfire-exampleplugin</url>
+        <connection>scm:git:https://github.com/igniterealtime/openfire-fcm-plugin.git</connection>
+        <developerConnection>scm:git:git@github.com:igniterealtime/openfire-fcm-plugin.git</developerConnection>
+        <url>https://github.com/igniterealtime/openfire-fcm-plugin</url>
     </scm>
     <developers>
         <developer>
@@ -43,6 +43,7 @@
     </licenses>
     <properties>
         <openfire.version>5.0.0</openfire.version>
+        <maven.compiler.release>17</maven.compiler.release>
     </properties>
 
     <repositories>
@@ -61,10 +62,37 @@
             <version>${openfire.version}</version>
             <scope>provided</scope>
         </dependency>
+        <dependency>
+            <groupId>org.json</groupId>
+            <artifactId>json</artifactId>
+            <version>20231013</version>
+        </dependency>
+        <dependency>
+            <groupId>com.google.auth</groupId>
+            <artifactId>google-auth-library-oauth2-http</artifactId>
+            <version>1.24.1</version>
+        </dependency>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>5.10.2</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.mockito</groupId>
+            <artifactId>mockito-core</artifactId>
+            <version>5.11.0</version>
+            <scope>test</scope>
+        </dependency>
     </dependencies>
 
     <build>
         <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.5.4</version>
+            </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-assembly-plugin</artifactId>
